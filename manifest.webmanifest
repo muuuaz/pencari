@@ -1,0 +1,9 @@
+{
+  "name": "CXC Smart Question & Answer",
+  "short_name": "CXC Smart Q&A",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "description": "CXC - Pencarian soal dan jawaban dari Excel"
+}
