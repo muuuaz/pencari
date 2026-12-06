@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="FT Alfamart Smart Question & Answer - pencarian soal dan jawaban dari Excel.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CXC • SMART Q&A</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0e1628;--panel2:#111d33;--line:#213451;--cyan:#29d8ff;--blue:#477bff;--text:#edf6ff;--muted:#91a7c4;--green:#42e6a4;--red:#ff6d83;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#12365b 0,transparent 40%),radial-gradient(ellipse at 95% 10%,#1b174c 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#14243d;color:var(--text);padding:10px 14px;transition:.18s}button:hover{border-color:var(--cyan);transform:translateY(-1px);box-shadow:0 0 18px #29d8ff22}button.primary{background:linear-gradient(110deg,#087fae,#3558e8);border-color:#31caff;font-weight:750}button.danger{color:#ff9aaa;border-color:#713344;background:#2a1421}button.small{padding:6px 9px;font-size:12px}
+input,select,textarea{width:100%;background:#081222;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #29d8ff17}
+header{max-width:1240px;margin:auto;padding:28px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,#08c9ef,#4256fa);display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 0 28px #20cfff44}.brand h1{font-size:clamp(18px,3vw,25px);margin:0;letter-spacing:.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.3px}.status{font-size:12px;color:var(--green);border:1px solid #23684e;background:#0c251e;padding:7px 11px;border-radius:99px;white-space:nowrap}
+main{max-width:1240px;margin:auto;padding:10px 22px 48px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 18px}.stat,.panel{background:linear-gradient(145deg,#101c30ed,#0b1425ed);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:15px 17px}.stat .n{font-size:25px;font-weight:800;color:var(--cyan)}.stat .l{font-size:12px;color:var(--muted)}.layout{display:flex;flex-direction:column;gap:0}.panel{padding:19px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 13px}.muted{color:var(--muted)}.searchbox{position:relative}.searchbox input{font-size:17px;padding:17px 48px 17px 17px;border-radius:15px;background:#071426;border-color:#28547a}.searchbox .magnify{position:absolute;right:16px;top:12px;font-size:22px;color:var(--cyan)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{margin-top:15px;border:1px solid #1f4261;border-radius:15px;padding:17px;background:linear-gradient(140deg,#0b2031,#0c1729);display:none}.result.show{display:block}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#123b50;color:#7ce8ff;border:1px solid #24617b}.question{font-weight:750;font-size:16px;margin:12px 0}.answer{white-space:pre-wrap;color:#d7e8fa;background:#0a1323;border-left:3px solid var(--green);padding:13px;border-radius:0 10px 10px 0}.alternatives{display:grid;gap:8px;margin-top:12px}.alt{width:100%;text-align:left;background:#101d31;padding:11px}.alt b{color:var(--cyan)}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #29425e;border-radius:14px;margin-top:14px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.filedrop{border:1px dashed #2a6484;border-radius:14px;padding:18px;text-align:center;background:#091b2c}.filedrop input{margin-top:10px;padding:9px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.tablewrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid #1c2e47;vertical-align:top}th{position:sticky;top:0;background:#14243a;color:#9edfff}td{color:#d7e4f5}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142b40;border:1px solid #35cfff;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:10;display:none;max-width:90vw}.toast.show{display:block}.footer{text-align:center;color:#7187a3;font-size:11px;padding:12px}.tag{font-size:11px;color:#9eb5d2}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tabs button.active{border-color:var(--cyan);background:#10324a;color:#8ceaff}
+/* Mobile-first: selalu satu kolom, tanpa layout desktop */
+header{padding:16px 12px 8px;align-items:flex-start}
+main{padding:8px 12px 28px;max-width:680px}
+.layout{display:flex;flex-direction:column;gap:0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.stat{padding:11px 12px;border-radius:14px}
+.stat .n{font-size:21px}
+.stat .l{font-size:10px}
+.panel{padding:14px;margin-bottom:12px;border-radius:15px}
+.panel h2{font-size:15px}
+.brand{gap:9px}.logo{width:42px;height:42px;border-radius:13px;font-size:19px}
+.brand h1{font-size:17px}.brand p{font-size:9px;letter-spacing:.8px}
+.status{font-size:10px;padding:5px 8px}
+.searchbox input{font-size:16px;padding:15px 42px 15px 13px}
+.toolbar button{min-height:40px}
+.row{gap:7px}
+.row button{padding:10px 9px;font-size:13px}
+input,select,textarea{font-size:16px}
+button{min-height:42px}
+.filedrop{padding:14px}
+.tablewrap{max-height:300px}
+@media(min-width:700px){
+  main{padding-left:18px;padding-right:18px}
+  header{padding-left:18px;padding-right:18px}
+}
+@media(max-width:360px){
+  .brand h1{font-size:15px}
+  .brand p{font-size:8px}
+  .status{display:none}
+  .stat .n{font-size:19px}
+  .panel{padding:12px}
+  .row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">FT</div><div><h1>CXC SMART Q&A</h1><p>QUESTION INTELLIGENCE • EXCEL DATABASE</p></div></div><div class="status">● DATABASE LOKAL AKTIF</div></header>
+<main>
+<section class="stats">
+ <div class="stat"><div class="n" id="totalCount">0</div><div class="l">TOTAL SOAL TERSIMPAN</div></div>
+ <div class="stat"><div class="n" id="searchCount">0</div><div class="l">PENCARIAN SESI INI</div></div>
+ <div class="stat"><div class="n" id="fileCount">0</div><div class="l">FILE DIIMPOR</div></div>
+ <div class="stat"><div class="n" id="dbSize">0 KB</div><div class="l">PERKIRAAN DATABASE</div></div>
+</section>
+<div class="layout">
+<section>
+ <div class="panel">
+  <h2>⌕ Pencarian soal realtime</h2>
+  <div class="searchbox"><input id="searchInput" autocomplete="off" placeholder="Ketik soal FT Alfamart di sini..." aria-label="Cari soal"><span class="magnify">⌕</span></div>
+  <div class="toolbar"><button class="small" id="clearSearch">Bersihkan</button><span class="tag" id="searchInfo">Pencarian langsung dari database Excel</span></div>
+  <div id="resultArea" class="result"></div>
+  <div id="emptyState" class="empty">Impor file Excel terlebih dahulu, lalu ketik kata atau kalimat soal untuk menemukan jawabannya.</div>
+ </div>
+ <div class="panel">
+  <h2>▤ Database soal & jawaban</h2>
+  <div class="row" style="margin-bottom:12px"><input id="filterData" placeholder="Filter isi database..."><button id="exportBtn" class="primary">⇩ Export Excel</button></div>
+  <div class="tablewrap"><table><thead><tr><th>No.</th><th>Soal</th><th>Jawaban</th><th>Aksi</th></tr></thead><tbody id="dataRows"><tr><td colspan="4" class="muted">Belum ada data.</td></tr></tbody></table></div>
+  <p class="hint">Perubahan data tersimpan otomatis di perangkat ini.</p>
+ </div>
+</section>
+<aside>
+ <div class="panel">
+  <h2>⇧ Impor database Excel</h2>
+  <div class="filedrop"><div style="font-size:28px">▦</div><b>Pilih file Excel kamu</b><div class="hint">Format .xlsx, .xls, atau .csv</div><input type="file" id="fileInput" accept=".xlsx,.xls,.csv"></div>
+  <div class="field"><label>Kolom pertanyaan / soal</label><select id="questionCol" disabled><option>Otomatis setelah file dipilih</option></select></div>
+  <div class="field"><label>Kolom jawaban</label><select id="answerCol" disabled><option>Otomatis setelah file dipilih</option></select></div>
+  <div class="row"><button id="importBtn" class="primary" disabled>Impor ke database</button><button id="replaceBtn" disabled>Ganti database</button></div>
+  <p class="hint">Baris pertama dianggap sebagai judul kolom. Jika Excel tidak memiliki judul kolom, kamu dapat memilih kolom secara manual setelah file dibaca.</p>
+  <div id="importPreview" class="hint"></div>
+ </div>
+ <div class="panel">
+  <h2>⚙ Pengelolaan database</h2>
+  <div class="field"><label>Tambah soal secara manual</label><textarea id="manualQ" rows="2" placeholder="Tulis pertanyaan..."></textarea></div>
+  <div class="field"><label>Jawaban</label><textarea id="manualA" rows="3" placeholder="Tulis jawaban..."></textarea></div>
+  <button id="addManual" class="primary" style="width:100%">＋ Tambahkan soal</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
+  <div class="row"><button id="backupBtn">Backup JSON</button><button id="restoreBtn">Pulihkan JSON</button></div>
+  <input type="file" id="jsonInput" accept=".json" class="hidden">
+  <button id="deleteAll" class="danger" style="width:100%;margin-top:10px">Hapus seluruh database</button>
+  <p class="hint">Backup JSON berguna untuk memindahkan database ke perangkat lain. Export Excel menghasilkan file .xlsx.</p>
+ </div>
+</aside>
+</div>
+<div class="footer">CXC SMART Q&A • Versi khusus HP • Data tersimpan di browser/perangkat kamu<br><br>© 2026 CXC. Hak Cipta Dilindungi.<br>Instagram: <a href="https://www.instagram.com/ulul_azmi572/" target="_blank" rel="noopener" style="color:#29d8ff;text-decoration:none;font-weight:700">@ULUL_AZMI572</a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const DB_KEY='ft_alfamart_smartqa_v1';
+let records=[], pendingRows=[], headers=[], searchTotal=0, importedFiles=0, pendingFileName='';
+const $=id=>document.getElementById(id);
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim();
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(records));renderStats()}catch(e){toast('Penyimpanan penuh. Export backup terlebih dahulu.')}}
+function load(){try{records=JSON.parse(localStorage.getItem(DB_KEY)||'[]')}catch{records=[]}renderAll()}
+function renderStats(){$('totalCount').textContent=records.length.toLocaleString('id-ID');$('searchCount').textContent=searchTotal.toLocaleString('id-ID');$('fileCount').textContent=importedFiles;$('dbSize').textContent=(new Blob([JSON.stringify(records)]).size/1024).toFixed(1)+' KB'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tokens(s){return norm(s).split(' ').filter(Boolean)}
+function similarity(a,b){
+ const A=norm(a),B=norm(b);if(!A||!B)return 0;if(A===B)return 1;
+ const ta=new Set(tokens(A)),tb=new Set(tokens(B));let inter=0;ta.forEach(x=>{if(tb.has(x))inter++});
+ const dice=2*inter/(ta.size+tb.size||1);
+ const contain=A.includes(B)||B.includes(A)?Math.min(A.length,B.length)/Math.max(A.length,B.length):0;
+ // Similarity combines token overlap and phrase containment; it is not an AI guarantee.
+ return Math.max(dice*.88,contain*.82);
+}
+function search(q){
+ const area=$('resultArea'),empty=$('emptyState');if(!q.trim()){area.classList.remove('show');empty.classList.toggle('hidden',records.length>0);return}
+ searchTotal++;renderStats();empty.classList.add('hidden');
+ const ranked=records.map((r,i)=>({r,i,score:similarity(q,r.question)})).filter(x=>x.score>0.08).sort((a,b)=>b.score-a.score).slice(0,8);
+ if(!ranked.length){area.className='result show';area.innerHTML='<div class="muted">Belum ditemukan soal yang cocok. Coba kata kunci lain atau periksa apakah data sudah diimpor.</div>';return}
+ const best=ranked[0];area.className='result show';
+ area.innerHTML=`<div class="resulttop"><span class="pill">HASIL PALING COCOK</span><span class="pill">${Math.round(best.score*100)}% kemiripan kata</span></div><div class="question">${esc(best.r.question)}</div><div class="tag">JAWABAN</div><div class="answer">${esc(best.r.answer)}</div>${ranked.length>1?'<div class="tag" style="display:block;margin-top:15px">ALTERNATIF SOAL SERUPA</div><div class="alternatives">'+ranked.slice(1).map(x=>`<button class="alt" data-index="${x.i}"><b>${Math.round(x.score*100)}%</b> · ${esc(x.r.question)}</button>`).join('')+'</div>':''}`;
+ area.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>showRecord(Number(b.dataset.index))));
+}
+function showRecord(i){const r=records[i];if(!r)return;$('searchInput').value=r.question;const area=$('resultArea');area.className='result show';area.innerHTML=`<div class="resulttop"><span class="pill">SOAL DIPILIH DARI DATABASE</span></div><div class="question">${esc(r.question)}</div><div class="tag">JAWABAN</div><div class="answer">${esc(r.answer)}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
+function renderTable(){const q=norm($('filterData').value);const shown=records.map((r,i)=>({...r,_i:i})).filter(r=>!q||norm(r.question+' '+r.answer).includes(q));$('dataRows').innerHTML=shown.length?shown.slice(0,500).map(r=>`<tr><td>${r._i+1}</td><td>${esc(r.question)}</td><td>${esc(r.answer)}</td><td><button class="small" data-edit="${r._i}">Edit</button> <button class="small danger" data-del="${r._i}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="4" class="muted">Data tidak ditemukan.</td></tr>';
+ $('dataRows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Hapus soal ini?')){records.splice(+b.dataset.del,1);save();renderAll();toast('Data dihapus')}});$('dataRows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(+b.dataset.edit))}
+function editRecord(i){const r=records[i],q=prompt('Edit pertanyaan:',r.question);if(q===null)return;const a=prompt('Edit jawaban:',r.answer);if(a===null)return;if(!q.trim()||!a.trim()){toast('Soal dan jawaban tidak boleh kosong');return}records[i]={question:q.trim(),answer:a.trim()};save();renderAll();toast('Perubahan disimpan')}
+function renderAll(){renderStats();renderTable();$('emptyState').classList.toggle('hidden',records.length>0||$('searchInput').value.trim()!=='')}
+$('searchInput').addEventListener('input',e=>search(e.target.value));$('clearSearch').onclick=()=>{$('searchInput').value='';search('');$('searchInput').focus()};$('filterData').oninput=renderTable;
+$('fileInput').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;pendingFileName=file.name;
+ try{
+  let rows;
+  if(file.name.toLowerCase().endsWith('.csv')){const txt=await file.text();rows=parseCSV(txt)}
+  else{if(!window.XLSX)throw Error('Pustaka Excel belum termuat. Hubungkan internet lalu muat ulang halaman, atau gunakan file CSV.');const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''})}
+  if(!rows.length)throw Error('File tidak berisi data.');pendingRows=rows;headers=(rows[0]||[]).map((h,i)=>String(h||`Kolom ${i+1}`));
+  // If first row looks like data, keep it and provide generic headers.
+  const headerText=headers.join(' ').toLowerCase();
+  const hasHeader=/soal|pertanyaan|question|jawaban|answer/.test(headerText);
+  if(!hasHeader){headers=(rows[0]||[]).map((_,i)=>`Kolom ${i+1}`)}
+  const qSel=$('questionCol'),aSel=$('answerCol');qSel.innerHTML=headers.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('');aSel.innerHTML=headers.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('');
+  const qi=headers.findIndex(h=>/soal|pertanyaan|question/i.test(h)),ai=headers.findIndex(h=>/jawaban|answer/i.test(h));qSel.value=qi>=0?qi:0;aSel.value=ai>=0?ai:Math.min(1,headers.length-1);
+  qSel.disabled=aSel.disabled=false;$('importBtn').disabled=$('replaceBtn').disabled=false;
+  $('importPreview').textContent=`${file.name} • ${rows.length} baris terbaca • ${headers.length} kolom. Periksa pilihan kolom sebelum impor.`;
+  toast('File berhasil dibaca. Periksa kolom soal dan jawaban.');
+ }catch(err){toast(err.message);pendingRows=[]}
+};
+function parseCSV(text){const out=[];let row=[],v='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&text[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);out.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);out.push(row)}return out}
+function prepareRows(){if(!pendingRows.length)return[];const qi=+$('questionCol').value,ai=+$('answerCol').value;let start=0;const first=(pendingRows[0]||[]).join(' ').toLowerCase();if(/soal|pertanyaan|question|jawaban|answer/.test(first))start=1;return pendingRows.slice(start).map(r=>({question:String(r[qi]??'').trim(),answer:String(r[ai]??'').trim()})).filter(r=>r.question&&r.answer)}
+function doImport(replace){const data=prepareRows();if(!data.length){toast('Tidak ada pasangan soal dan jawaban yang valid.');return}if(replace)records=[];let added=0,updated=0;data.forEach(d=>{const idx=records.findIndex(r=>norm(r.question)===norm(d.question));if(idx>=0){records[idx]=d;updated++}else{records.push(d);added++}});importedFiles++;save();renderAll();toast(`Impor selesai: ${added} baru, ${updated} diperbarui.`);$('importPreview').textContent=`Sumber terakhir: ${pendingFileName} • ${data.length} pasangan valid`}
+$('importBtn').onclick=()=>doImport(false);$('replaceBtn').onclick=()=>{if(confirm('Ganti seluruh database dengan isi file ini?'))doImport(true)};
+$('addManual').onclick=()=>{const question=$('manualQ').value.trim(),answer=$('manualA').value.trim();if(!question||!answer){toast('Isi soal dan jawaban terlebih dahulu');return}records.push({question,answer});save();renderAll();$('manualQ').value='';$('manualA').value='';toast('Soal ditambahkan')};
+$('exportBtn').onclick=()=>{if(!records.length){toast('Database masih kosong');return}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(records.map((r,i)=>({'No':i+1,'Soal':r.question,'Jawaban':r.answer})));ws['!cols']=[{wch:7},{wch:60},{wch:70}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'FT Alfamart Q&A');XLSX.writeFile(wb,'FT_Alfamart_Smart_QA.xlsx')}else{const csv=['No,Soal,Jawaban',...records.map((r,i)=>[i+1,r.question,r.answer].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))].join('\\r\\n');downloadBlob('\\ufeff'+csv,'FT_Alfamart_Smart_QA.csv','text/csv;charset=utf-8');toast('Pustaka Excel tidak tersedia, diekspor sebagai CSV')}}
+function downloadBlob(content,name,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('backupBtn').onclick=()=>downloadBlob(JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2),'FT_Alfamart_Backup.json','application/json');
+$('restoreBtn').onclick=()=>$('jsonInput').click();$('jsonInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error('Format backup tidak valid');const clean=arr.filter(x=>x.question&&x.answer).map(x=>({question:String(x.question),answer:String(x.answer)}));if(confirm(`Pulihkan ${clean.length} data? Data ini akan digabungkan dengan database sekarang.`)){clean.forEach(d=>{const i=records.findIndex(r=>norm(r.question)===norm(d.question));if(i<0)records.push(d);else records[i]=d});save();renderAll();toast('Backup berhasil dipulihkan')}}catch(err){toast(err.message)}e.target.value=''};
+$('deleteAll').onclick=()=>{if(confirm('Yakin ingin menghapus SELURUH database dari perangkat ini? Pastikan sudah membuat backup.')){records=[];save();renderAll();toast('Database lokal dihapus')}};
+load();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
